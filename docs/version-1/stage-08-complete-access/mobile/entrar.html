@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar a MyBills - celular - etapa 8</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#EEF1F6}
+a{color:#2643D6}a:hover{color:#1A2FA0}
+button{cursor:pointer}
+.root{background:#EEF1F6;color:#111A33;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums;box-sizing:border-box;min-height:100vh;display:flex}
+[style*="padding: 0 16px; display: flex; flex-direction: column"]>:last-child{border-bottom:0!important}
+#msg{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#111A33;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px 'Hanken Grotesk',system-ui,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:80vw;text-align:center}
+.root{flex-direction:column;max-width:430px;margin:0 auto}@media(min-width:600px){body{background:#DCE1EA}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="msg" role="status"></div>
+<template id="t">
+<div class="root"><main style="padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 40px"><div style="display: flex; flex-direction: column; gap: 16px; padding-top: 72px"><span style="font-size: 17px; font-weight: 700; color: #2643D6; ">MyBills</span>
+<h1 style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance">Tus cuentas, tu ahorro y los gastos de la casa</h1></div>
+<div style="display: flex; flex-direction: column; gap: 16px; "><div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0"><label for="f1" style="font-size: 14px; font-weight: 600">Email</label><input id="f1" type="email" value="ana@ejemplo.com" placeholder="" style="height: 52px; box-sizing: border-box; width: 100%; border: 1px solid #B4BDCE; border-radius: 12px; padding: 0 14px; background: #FFFFFF; color: #111A33; font: inherit; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0"><label for="f2" style="font-size: 14px; font-weight: 600">Contraseña</label><input id="f2" type="password" value="" placeholder="" style="height: 52px; box-sizing: border-box; width: 100%; border: 1px solid #B4BDCE; border-radius: 12px; padding: 0 14px; background: #FFFFFF; color: #111A33; font: inherit; font-size: 16px"></div>
+<a href="olvide-mi-contrasena.html" style="min-height: 44px; display: flex; align-items: center; font-weight: 600; text-decoration: none">Olvidé mi contraseña</a></div></main><footer style="margin-top: auto; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 8px"><a href="#" data-etapa="Esta pantalla está en la etapa 7" style="min-height: 52px; box-sizing: border-box; padding: 0 20px; border: 0; border-radius: 26px; background: #2643D6; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none">Entrar</a><a href="#" data-etapa="Esta pantalla está en la etapa 7" style="min-height: 52px; box-sizing: border-box; padding: 0 20px; border: 0; border-radius: 26px; background: #E3E8FD; color: #1A2FA0; font: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none">Entrar con Google</a><span style="font-size: 14px; font-weight: 400; color: #566079; text-align: center; padding-top: 4px">Solo entran las personas que ya tienen una cuenta creada.</span></footer></div>
+</template>
+<script>
+class DCLogic { constructor(p) { this.props = p || {}; this.state = this.state || {}; } setState(u) { Object.assign(this.state, typeof u === 'function' ? u(this.state) : u); draw(); } renderVals() { return {}; } }
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+const app = document.getElementById('app'), tpl = document.getElementById('t'), logic = new (typeof Component === 'undefined' ? DCLogic : Component)({});
+const one = /^\{\{\s*(\w+)\s*\}\}$/, all = /\{\{\s*(\w+)\s*\}\}/g;
+function walk(n, v) {
+  if (n.nodeType === 3) { if (n.data.includes('{{')) n.data = n.data.replace(all, (m, k) => v[k] ?? ''); return; }
+  if (n.nodeType !== 1) return;
+  if (n.localName === 'sc-if' || n.dataset.if) {
+    const k = n.localName === 'sc-if' ? n.getAttribute('value').match(one)[1] : n.dataset.if;
+    if (!v[k]) { n.remove(); return; }
+    if (n.localName === 'sc-if') { const kids = [...n.childNodes]; n.replaceWith(...kids); kids.forEach(c => walk(c, v)); return; }
+  }
+  for (const a of [...n.attributes]) {
+    if (!a.value.includes('{{')) continue;
+    const m = a.value.match(one);
+    if (a.name.startsWith('on') && m) { n.removeAttribute(a.name); const ev = a.name === 'onchange' ? 'input' : a.name.slice(2); if (v[m[1]]) n.addEventListener(ev, v[m[1]]); }
+    else n.setAttribute(a.name, a.value.replace(all, (x, k) => v[k] ?? ''));
+  }
+  [...n.childNodes].forEach(c => walk(c, v));
+}
+function draw() {
+  const f = document.activeElement, id = f && f.id, i = id && f.tagName === 'INPUT' ? f.value.length - f.selectionStart : 0;
+  const keep = {}; app.querySelectorAll('input[id]').forEach(x => { keep[x.id] = x.value; });
+  const frag = tpl.content.cloneNode(true), v = logic.renderVals();
+  const bound = [...frag.querySelectorAll('input')].filter(x => (x.getAttribute('value') || '').includes('{{')).map(x => x.id);
+  [...frag.childNodes].forEach(c => walk(c, v));
+  frag.querySelectorAll('input[id]').forEach(x => { if (x.id in keep && !bound.includes(x.id)) x.value = keep[x.id]; });
+  app.replaceChildren(frag);
+  if (id) { const g = document.getElementById(id); if (g) { g.focus(); if (g.type === 'text') g.setSelectionRange(g.value.length - i, g.value.length - i); } }
+}
+draw();
+let tm; document.addEventListener('click', e => {
+  const a = e.target.closest('[data-etapa]'); if (!a) return; e.preventDefault();
+  const m = document.getElementById('msg'); m.textContent = a.dataset.etapa; m.style.opacity = 1; clearTimeout(tm); tm = setTimeout(() => { m.style.opacity = 0; }, 2600);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingresos e impuestos - celular - etapa 10</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#EEF1F6}
+a{color:#2643D6}a:hover{color:#1A2FA0}
+button{cursor:pointer}
+.root{background:#EEF1F6;color:#111A33;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums;box-sizing:border-box;min-height:100vh;display:flex}
+[style*="padding: 0 16px; display: flex; flex-direction: column"]>:last-child{border-bottom:0!important}
+#msg{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#111A33;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px 'Hanken Grotesk',system-ui,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:80vw;text-align:center}
+.root{flex-direction:column;max-width:430px;margin:0 auto}@media(min-width:600px){body{background:#DCE1EA}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="msg" role="status"></div>
+<template id="t">
+<div class="root"><header style="padding: 16px 20px 4px; display: flex; align-items: center; gap: 4px; min-height: 48px"><a href="mas.html" aria-label="Volver" style="width: 44px; height: 44px; margin-left: -12px; color: #111A33; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M15 6l-6 6 6 6"></path></svg></a><h1 style="margin: 0; flex: 1; font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">Ingresos e impuestos</h1><button aria-label="Cambiar mes: Dic" style="min-height: 44px; border: 0; border-radius: 22px; padding: 0 16px; background: #FFFFFF; color: #111A33; font: inherit; font-weight: 600; display: flex; align-items: center; gap: 6px">Dic<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M6 9l6 6 6-6"></path></svg></button></header><main style="padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 24px"><section style="background: #111A33; color: #FFFFFF; border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 400; ">Ingreso neto</span><span style="font-size: 34px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em">{{ neto }}</span><span style="font-size: 14px; font-weight: 400; ">Bruto $ 2.400.000 menos los impuestos pagados</span></section><div style="display: flex; flex-direction: column; gap: 10px; "><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px"><h2 style="margin: 0; font-size: 18px; font-weight: 700; ">Honorarios diciembre</h2></div><div class="card" style="background: #FFFFFF; border-radius: 16px; padding: 0 16px; display: flex; flex-direction: column; "><div style="min-height: 64px; padding: 10px 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; color: #111A33; text-decoration: none; border-bottom: 1px solid #DCE1EA"><span style="width: 40px; height: 40px; border-radius: 12px; background: #E3E8FD; color: #1A2FA0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600; ">Ingreso</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">Jue 3 dic, entró en Caja BPBA</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0"><span style="font-size: 15px; font-weight: 600; color: #111A33; ">$ 2.400.000</span></span></div><div style="padding: 14px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #DCE1EA"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600; ">AFIP</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">{{ fa }}</span></span><span style="font-size: 15px; font-weight: 600; ">$ 180.000</span><sc-if value="{{ is_a }}"><button onClick="{{ tog_a }}" style="min-height: 44px; border: 0; border-radius: 22px; padding: 0 16px; background: #EEF1F6; color: #111A33; font: inherit; font-weight: 600">Deshacer</button></sc-if><sc-if value="{{ no_a }}"><a href="pagar-impuesto.html" style="min-height: 44px; border-radius: 22px; padding: 0 16px; background: #E3E8FD; color: #1A2FA0; font-weight: 700; text-decoration: none; display: flex; align-items: center">Pagar</a></sc-if></div><div style="padding: 14px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #DCE1EA"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600; ">IIBB</span><span style="font-size: 13px; font-weight: 600; color: #A84208; ">Pendiente</span></span><span style="font-size: 15px; font-weight: 600; ">$ 72.000</span><a href="pagar-impuesto.html" style="min-height: 44px; border-radius: 22px; padding: 0 16px; background: #E3E8FD; color: #1A2FA0; font-weight: 700; text-decoration: none; display: flex; align-items: center">Pagar</a></div></div></div><div class="card" style="background: #FFFFFF; border-radius: 16px; padding: 10px 16px; display: flex; flex-direction: column; "><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0"><span style="font-size: 15px; font-weight: 600; ">Impuestos pagados</span><span style="font-size: 15px; font-weight: 600; color: #111A33; text-align: right">{{ pag }}</span></div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0"><span style="font-size: 15px; font-weight: 600; ">Impuestos pendientes</span><span style="font-size: 15px; font-weight: 600; color: #111A33; text-align: right">{{ pen }}</span></div></div><div style="background: #E3E8FD; border-radius: 14px; padding: 14px; display: flex; gap: 10px; align-items: flex-start"><span style="color: #1A2FA0; display: flex"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 4a8 8 0 100 16 8 8 0 000-16zM12 11v5M12 8h.01"></path></svg></span><span style="font-size: 14px; font-weight: 400; color: #111A33; ">Un impuesto pendiente no cambia ningún saldo. Recién al marcarlo como pagado se crea el gasto en la cuenta.</span></div></main><footer style="margin-top: auto; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 8px"><a href="nuevo-impuesto.html" style="min-height: 52px; box-sizing: border-box; padding: 0 20px; border: 0; border-radius: 26px; background: #E3E8FD; color: #1A2FA0; font: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none">Agregar impuesto</a></footer></div>
+</template>
+<script>
+class DCLogic { constructor(p) { this.props = p || {}; this.state = this.state || {}; } setState(u) { Object.assign(this.state, typeof u === 'function' ? u(this.state) : u); draw(); } renderVals() { return {}; } }
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = {"a": true}; }
+renderVals() {
+const s = this.state, v = {}, groups = {}, toggles = ["a"];
+for (const k in groups) for (const o of groups[k]) {
+const on = s[k] === o, id = k + '_' + o;
+v['is_' + id] = on; v['set_' + id] = () => this.setState({ [k]: o });
+v['bg_' + id] = on ? '#FFFFFF' : 'transparent'; v['fg_' + id] = on ? '#111A33' : '#46506A';
+v['cb_' + id] = on ? '#111A33' : '#FFFFFF'; v['cf_' + id] = on ? '#FFFFFF' : '#111A33';
+}
+for (const k of toggles) {
+v['is_' + k] = s[k]; v['no_' + k] = !s[k]; v['tog_' + k] = () => this.setState({ [k]: !this.state[k] });
+v['tj_' + k] = s[k] ? 'flex-end' : 'flex-start'; v['tb_' + k] = s[k] ? '#2643D6' : '#7A859C';
+}
+const f = n => '$ ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); const p = s.a ? 180000 : 0; v.neto = f(2400000 - p); v.pag = f(p); v.pen = f(252000 - p); v.fa = s.a ? 'Pagado el 20 dic desde Caja BPBA' : 'Pendiente';
+return v;
+}
+}
+const app = document.getElementById('app'), tpl = document.getElementById('t'), logic = new (typeof Component === 'undefined' ? DCLogic : Component)({});
+const one = /^\{\{\s*(\w+)\s*\}\}$/, all = /\{\{\s*(\w+)\s*\}\}/g;
+function walk(n, v) {
+  if (n.nodeType === 3) { if (n.data.includes('{{')) n.data = n.data.replace(all, (m, k) => v[k] ?? ''); return; }
+  if (n.nodeType !== 1) return;
+  if (n.localName === 'sc-if' || n.dataset.if) {
+    const k = n.localName === 'sc-if' ? n.getAttribute('value').match(one)[1] : n.dataset.if;
+    if (!v[k]) { n.remove(); return; }
+    if (n.localName === 'sc-if') { const kids = [...n.childNodes]; n.replaceWith(...kids); kids.forEach(c => walk(c, v)); return; }
+  }
+  for (const a of [...n.attributes]) {
+    if (!a.value.includes('{{')) continue;
+    const m = a.value.match(one);
+    if (a.name.startsWith('on') && m) { n.removeAttribute(a.name); const ev = a.name === 'onchange' ? 'input' : a.name.slice(2); if (v[m[1]]) n.addEventListener(ev, v[m[1]]); }
+    else n.setAttribute(a.name, a.value.replace(all, (x, k) => v[k] ?? ''));
+  }
+  [...n.childNodes].forEach(c => walk(c, v));
+}
+function draw() {
+  const f = document.activeElement, id = f && f.id, i = id && f.tagName === 'INPUT' ? f.value.length - f.selectionStart : 0;
+  const keep = {}; app.querySelectorAll('input[id]').forEach(x => { keep[x.id] = x.value; });
+  const frag = tpl.content.cloneNode(true), v = logic.renderVals();
+  const bound = [...frag.querySelectorAll('input')].filter(x => (x.getAttribute('value') || '').includes('{{')).map(x => x.id);
+  [...frag.childNodes].forEach(c => walk(c, v));
+  frag.querySelectorAll('input[id]').forEach(x => { if (x.id in keep && !bound.includes(x.id)) x.value = keep[x.id]; });
+  app.replaceChildren(frag);
+  if (id) { const g = document.getElementById(id); if (g) { g.focus(); if (g.type === 'text') g.setSelectionRange(g.value.length - i, g.value.length - i); } }
+}
+draw();
+let tm; document.addEventListener('click', e => {
+  const a = e.target.closest('[data-etapa]'); if (!a) return; e.preventDefault();
+  const m = document.getElementById('msg'); m.textContent = a.dataset.etapa; m.style.opacity = 1; clearTimeout(tm); tm = setTimeout(() => { m.style.opacity = 0; }, 2600);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos fijos - celular - etapa 4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#EEF1F6}
+a{color:#2643D6}a:hover{color:#1A2FA0}
+button{cursor:pointer}
+.root{background:#EEF1F6;color:#111A33;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums;box-sizing:border-box;min-height:100vh;display:flex}
+[style*="padding: 0 16px; display: flex; flex-direction: column"]>:last-child{border-bottom:0!important}
+#msg{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#111A33;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px 'Hanken Grotesk',system-ui,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:80vw;text-align:center}
+.root{flex-direction:column;max-width:430px;margin:0 auto}@media(min-width:600px){body{background:#DCE1EA}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="msg" role="status"></div>
+<template id="t">
+<div class="root"><header style="padding: 16px 20px 4px; display: flex; align-items: center; gap: 4px; min-height: 48px"><a href="mas.html" aria-label="Volver" style="width: 44px; height: 44px; margin-left: -12px; color: #111A33; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M15 6l-6 6 6 6"></path></svg></a><h1 style="margin: 0; flex: 1; font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">Gastos fijos</h1><button aria-label="Cambiar mes: Enero" style="min-height: 44px; border: 0; border-radius: 22px; padding: 0 16px; background: #FFFFFF; color: #111A33; font: inherit; font-weight: 600; display: flex; align-items: center; gap: 6px">Enero<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M6 9l6 6 6-6"></path></svg></button></header><main style="padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 24px"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 500; color: #566079; ">Enero 2027</span><span style="font-size: 34px; font-weight: 700; color: #111A33; line-height: 1.12; letter-spacing: -0.02em">$ 1.097.000</span><span style="font-size: 14px; font-weight: 400; color: #566079; ">{{ hechos }} de 4 confirmados</span></div><div style="height: 8px; border-radius: 4px; background: #DCE1EA; overflow: hidden"><div style="width: {{ pct }}%; height: 100%; background: #2643D6; border-radius: 4px"></div></div><div class="card" style="background: #FFFFFF; border-radius: 16px; padding: 0 16px; display: flex; flex-direction: column; "><div style="padding: 14px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #DCE1EA"><a href="nuevo-gasto-fijo.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; color: #111A33; text-decoration: none"><span style="font-size: 15px; font-weight: 600; ">Alquiler</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">Caja BPBA. Hasta agosto 2027</span><span style="font-size: 15px; font-weight: 600; ">$ 900.000</span></a><sc-if value="{{ no_a }}"><button onClick="{{ tog_a }}" aria-label="Confirmar Alquiler" style="min-height: 44px; border: 0; border-radius: 22px; padding: 0 16px; background: #E3E8FD; color: #1A2FA0; font: inherit; font-weight: 700">Confirmar</button></sc-if><sc-if value="{{ is_a }}"><button onClick="{{ tog_a }}" aria-label="Deshacer Alquiler" style="min-height: 44px; border: 0; background: transparent; padding: 0; color: #0B6E5F; font: inherit; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Pagado</button></sc-if></div><div style="padding: 14px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #DCE1EA"><a href="nuevo-gasto-fijo.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; color: #111A33; text-decoration: none"><span style="font-size: 15px; font-weight: 600; ">Expensas</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">Caja BPBA. Sin fin</span><span style="font-size: 15px; font-weight: 600; ">$ 150.000</span></a><sc-if value="{{ no_b }}"><button onClick="{{ tog_b }}" aria-label="Confirmar Expensas" style="min-height: 44px; border: 0; border-radius: 22px; padding: 0 16px; background: #E3E8FD; color: #1A2FA0; font: inherit; font-weight: 700">Confirmar</button></sc-if><sc-if value="{{ is_b }}"><button onClick="{{ tog_b }}" aria-label="Deshacer Expensas" style="min-height: 44px; border: 0; background: transparent; padding: 0; color: #0B6E5F; font: inherit; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Pagado</button></sc-if></div><div style="padding: 14px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #DCE1EA"><a href="nuevo-gasto-fijo.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; color: #111A33; text-decoration: none"><span style="font-size: 15px; font-weight: 600; ">Internet</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">Caja BPBA. Sin fin</span><span style="font-size: 15px; font-weight: 600; ">$ 38.000</span></a><sc-if value="{{ no_c }}"><button onClick="{{ tog_c }}" aria-label="Confirmar Internet" style="min-height: 44px; border: 0; border-radius: 22px; padding: 0 16px; background: #E3E8FD; color: #1A2FA0; font: inherit; font-weight: 700">Confirmar</button></sc-if><sc-if value="{{ is_c }}"><button onClick="{{ tog_c }}" aria-label="Deshacer Internet" style="min-height: 44px; border: 0; background: transparent; padding: 0; color: #0B6E5F; font: inherit; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Pagado</button></sc-if></div><div style="padding: 14px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #DCE1EA"><a href="nuevo-gasto-fijo.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; color: #111A33; text-decoration: none"><span style="font-size: 15px; font-weight: 600; ">Streaming</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">Caja BPBA. Sin fin</span><span style="font-size: 15px; font-weight: 600; ">$ 9.000</span></a><sc-if value="{{ no_d }}"><button onClick="{{ tog_d }}" aria-label="Confirmar Streaming" style="min-height: 44px; border: 0; border-radius: 22px; padding: 0 16px; background: #E3E8FD; color: #1A2FA0; font: inherit; font-weight: 700">Confirmar</button></sc-if><sc-if value="{{ is_d }}"><button onClick="{{ tog_d }}" aria-label="Deshacer Streaming" style="min-height: 44px; border: 0; background: transparent; padding: 0; color: #0B6E5F; font: inherit; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Pagado</button></sc-if></div></div><span style="font-size: 14px; font-weight: 400; color: #566079; ">Al confirmar se crea el movimiento y baja el saldo de la cuenta.</span></main><footer style="margin-top: auto; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 8px"><a href="nuevo-gasto-fijo.html" style="min-height: 52px; box-sizing: border-box; padding: 0 20px; border: 0; border-radius: 26px; background: #E3E8FD; color: #1A2FA0; font: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none">Agregar gasto fijo</a></footer></div>
+</template>
+<script>
+class DCLogic { constructor(p) { this.props = p || {}; this.state = this.state || {}; } setState(u) { Object.assign(this.state, typeof u === 'function' ? u(this.state) : u); draw(); } renderVals() { return {}; } }
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = {"a": false, "b": false, "c": false, "d": false}; }
+renderVals() {
+const s = this.state, v = {}, groups = {}, toggles = ["a", "b", "c", "d"];
+for (const k in groups) for (const o of groups[k]) {
+const on = s[k] === o, id = k + '_' + o;
+v['is_' + id] = on; v['set_' + id] = () => this.setState({ [k]: o });
+v['bg_' + id] = on ? '#FFFFFF' : 'transparent'; v['fg_' + id] = on ? '#111A33' : '#46506A';
+v['cb_' + id] = on ? '#111A33' : '#FFFFFF'; v['cf_' + id] = on ? '#FFFFFF' : '#111A33';
+}
+for (const k of toggles) {
+v['is_' + k] = s[k]; v['no_' + k] = !s[k]; v['tog_' + k] = () => this.setState({ [k]: !this.state[k] });
+v['tj_' + k] = s[k] ? 'flex-end' : 'flex-start'; v['tb_' + k] = s[k] ? '#2643D6' : '#7A859C';
+}
+v.hechos = ['a','b','c','d'].filter(k => s[k]).length; v.pct = Math.round(v.hechos / 4 * 100);
+return v;
+}
+}
+const app = document.getElementById('app'), tpl = document.getElementById('t'), logic = new (typeof Component === 'undefined' ? DCLogic : Component)({});
+const one = /^\{\{\s*(\w+)\s*\}\}$/, all = /\{\{\s*(\w+)\s*\}\}/g;
+function walk(n, v) {
+  if (n.nodeType === 3) { if (n.data.includes('{{')) n.data = n.data.replace(all, (m, k) => v[k] ?? ''); return; }
+  if (n.nodeType !== 1) return;
+  if (n.localName === 'sc-if' || n.dataset.if) {
+    const k = n.localName === 'sc-if' ? n.getAttribute('value').match(one)[1] : n.dataset.if;
+    if (!v[k]) { n.remove(); return; }
+    if (n.localName === 'sc-if') { const kids = [...n.childNodes]; n.replaceWith(...kids); kids.forEach(c => walk(c, v)); return; }
+  }
+  for (const a of [...n.attributes]) {
+    if (!a.value.includes('{{')) continue;
+    const m = a.value.match(one);
+    if (a.name.startsWith('on') && m) { n.removeAttribute(a.name); const ev = a.name === 'onchange' ? 'input' : a.name.slice(2); if (v[m[1]]) n.addEventListener(ev, v[m[1]]); }
+    else n.setAttribute(a.name, a.value.replace(all, (x, k) => v[k] ?? ''));
+  }
+  [...n.childNodes].forEach(c => walk(c, v));
+}
+function draw() {
+  const f = document.activeElement, id = f && f.id, i = id && f.tagName === 'INPUT' ? f.value.length - f.selectionStart : 0;
+  const keep = {}; app.querySelectorAll('input[id]').forEach(x => { keep[x.id] = x.value; });
+  const frag = tpl.content.cloneNode(true), v = logic.renderVals();
+  const bound = [...frag.querySelectorAll('input')].filter(x => (x.getAttribute('value') || '').includes('{{')).map(x => x.id);
+  [...frag.childNodes].forEach(c => walk(c, v));
+  frag.querySelectorAll('input[id]').forEach(x => { if (x.id in keep && !bound.includes(x.id)) x.value = keep[x.id]; });
+  app.replaceChildren(frag);
+  if (id) { const g = document.getElementById(id); if (g) { g.focus(); if (g.type === 'text') g.setSelectionRange(g.value.length - i, g.value.length - i); } }
+}
+draw();
+let tm; document.addEventListener('click', e => {
+  const a = e.target.closest('[data-etapa]'); if (!a) return; e.preventDefault();
+  const m = document.getElementById('msg'); m.textContent = a.dataset.etapa; m.style.opacity = 1; clearTimeout(tm); tm = setTimeout(() => { m.style.opacity = 0; }, 2600);
+});
+</script>
+</body>
+</html>

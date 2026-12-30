@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuentas - celular - etapa 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#EEF1F6}
+a{color:#2643D6}a:hover{color:#1A2FA0}
+button{cursor:pointer}
+.root{background:#EEF1F6;color:#111A33;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums;box-sizing:border-box;min-height:100vh;display:flex}
+[style*="padding: 0 16px; display: flex; flex-direction: column"]>:last-child{border-bottom:0!important}
+#msg{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#111A33;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px 'Hanken Grotesk',system-ui,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:80vw;text-align:center}
+.root{flex-direction:column;max-width:430px;margin:0 auto}@media(min-width:600px){body{background:#DCE1EA}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="msg" role="status"></div>
+<template id="t">
+<div class="root"><header style="padding: 16px 20px 4px; display: flex; align-items: center; gap: 4px; min-height: 48px"><a href="mas.html" aria-label="Volver" style="width: 44px; height: 44px; margin-left: -12px; color: #111A33; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M15 6l-6 6 6 6"></path></svg></a><h1 style="margin: 0; flex: 1; font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">Cuentas</h1></header><main style="padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 24px"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 500; color: #566079; ">Todo junto, en pesos</span><span style="font-size: 38px; font-weight: 700; color: #111A33; line-height: 1.12; letter-spacing: -0.02em">$ 3.986.500</span><span style="font-size: 14px; font-weight: 400; color: #566079; ">Dólares a $ 1.500</span></div><div style="display: flex; flex-direction: column; gap: 10px; "><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px"><h2 style="margin: 0; font-size: 18px; font-weight: 700; ">Del día a día</h2><span style="font-size: 15px; font-weight: 600; ">$ 1.186.500</span></div><div class="card" style="background: #FFFFFF; border-radius: 16px; padding: 0 16px; display: flex; flex-direction: column; "><a href="detalle-de-cuenta.html" style="min-height: 64px; padding: 10px 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; color: #111A33; text-decoration: none; border-bottom: 1px solid #DCE1EA"><span style="width: 40px; height: 40px; border-radius: 12px; background: #E3E8FD; color: #1A2FA0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M4 10l8-6 8 6zM6 10v8M12 10v8M18 10v8M4 20h16"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600; ">Caja BPBA</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">Trabajo y gastos</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0"><span style="font-size: 15px; font-weight: 600; color: #111A33; ">$ 1.026.000</span></span></a><a href="detalle-de-cuenta.html" style="min-height: 64px; padding: 10px 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; color: #111A33; text-decoration: none; border-bottom: 1px solid #DCE1EA"><span style="width: 40px; height: 40px; border-radius: 12px; background: #E3E8FD; color: #1A2FA0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M3 6h18v12H3zM3 10h18"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600; ">Mercado Pago</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">Billetera</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0"><span style="font-size: 15px; font-weight: 600; color: #111A33; ">$ 74.500</span></span></a><a href="detalle-de-cuenta.html" style="min-height: 64px; padding: 10px 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; color: #111A33; text-decoration: none; border-bottom: 1px solid #DCE1EA"><span style="width: 40px; height: 40px; border-radius: 12px; background: #E3E8FD; color: #1A2FA0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M3 7h18v10H3zM12 10a2 2 0 100 4 2 2 0 000-4z"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600; ">Efectivo</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0"><span style="font-size: 15px; font-weight: 600; color: #111A33; ">$ 86.000</span></span></a></div></div><div style="display: flex; flex-direction: column; gap: 10px; "><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px"><h2 style="margin: 0; font-size: 18px; font-weight: 700; ">Ahorro</h2><span style="font-size: 15px; font-weight: 600; ">$ 2.800.000</span></div><div class="card" style="background: #FFFFFF; border-radius: 16px; padding: 0 16px; display: flex; flex-direction: column; "><a href="detalle-de-cuenta.html" style="min-height: 64px; padding: 10px 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; color: #111A33; text-decoration: none; border-bottom: 1px solid #DCE1EA"><span style="width: 40px; height: 40px; border-radius: 12px; background: #E3E8FD; color: #1A2FA0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600; ">Ahorro ARS</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">BPBA</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0"><span style="font-size: 15px; font-weight: 600; color: #111A33; ">$ 850.000</span></span></a><a href="detalle-de-cuenta.html" style="min-height: 64px; padding: 10px 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; color: #111A33; text-decoration: none; border-bottom: 1px solid #DCE1EA"><span style="width: 40px; height: 40px; border-radius: 12px; background: #E3E8FD; color: #1A2FA0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600; ">Ahorro USD</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">BPBA</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0"><span style="font-size: 15px; font-weight: 600; color: #111A33; ">US$ 1.300</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">$ 1.950.000</span></span></a></div></div></main><footer style="margin-top: auto; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 8px"><a href="#" data-etapa="Esta pantalla está en la etapa 2" style="min-height: 52px; box-sizing: border-box; padding: 0 20px; border: 0; border-radius: 26px; background: #E3E8FD; color: #1A2FA0; font: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none">Agregar cuenta</a></footer></div>
+</template>
+<script>
+class DCLogic { constructor(p) { this.props = p || {}; this.state = this.state || {}; } setState(u) { Object.assign(this.state, typeof u === 'function' ? u(this.state) : u); draw(); } renderVals() { return {}; } }
+
+const app = document.getElementById('app'), tpl = document.getElementById('t'), logic = new (typeof Component === 'undefined' ? DCLogic : Component)({});
+const one = /^\{\{\s*(\w+)\s*\}\}$/, all = /\{\{\s*(\w+)\s*\}\}/g;
+function walk(n, v) {
+  if (n.nodeType === 3) { if (n.data.includes('{{')) n.data = n.data.replace(all, (m, k) => v[k] ?? ''); return; }
+  if (n.nodeType !== 1) return;
+  if (n.localName === 'sc-if' || n.dataset.if) {
+    const k = n.localName === 'sc-if' ? n.getAttribute('value').match(one)[1] : n.dataset.if;
+    if (!v[k]) { n.remove(); return; }
+    if (n.localName === 'sc-if') { const kids = [...n.childNodes]; n.replaceWith(...kids); kids.forEach(c => walk(c, v)); return; }
+  }
+  for (const a of [...n.attributes]) {
+    if (!a.value.includes('{{')) continue;
+    const m = a.value.match(one);
+    if (a.name.startsWith('on') && m) { n.removeAttribute(a.name); const ev = a.name === 'onchange' ? 'input' : a.name.slice(2); if (v[m[1]]) n.addEventListener(ev, v[m[1]]); }
+    else n.setAttribute(a.name, a.value.replace(all, (x, k) => v[k] ?? ''));
+  }
+  [...n.childNodes].forEach(c => walk(c, v));
+}
+function draw() {
+  const f = document.activeElement, id = f && f.id, i = id && f.tagName === 'INPUT' ? f.value.length - f.selectionStart : 0;
+  const keep = {}; app.querySelectorAll('input[id]').forEach(x => { keep[x.id] = x.value; });
+  const frag = tpl.content.cloneNode(true), v = logic.renderVals();
+  const bound = [...frag.querySelectorAll('input')].filter(x => (x.getAttribute('value') || '').includes('{{')).map(x => x.id);
+  [...frag.childNodes].forEach(c => walk(c, v));
+  frag.querySelectorAll('input[id]').forEach(x => { if (x.id in keep && !bound.includes(x.id)) x.value = keep[x.id]; });
+  app.replaceChildren(frag);
+  if (id) { const g = document.getElementById(id); if (g) { g.focus(); if (g.type === 'text') g.setSelectionRange(g.value.length - i, g.value.length - i); } }
+}
+draw();
+let tm; document.addEventListener('click', e => {
+  const a = e.target.closest('[data-etapa]'); if (!a) return; e.preventDefault();
+  const m = document.getElementById('msg'); m.textContent = a.dataset.etapa; m.style.opacity = 1; clearTimeout(tm); tm = setTimeout(() => { m.style.opacity = 0; }, 2600);
+});
+</script>
+</body>
+</html>

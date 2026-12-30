@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compra en cuotas - celular - etapa 9</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#EEF1F6}
+a{color:#2643D6}a:hover{color:#1A2FA0}
+button{cursor:pointer}
+.root{background:#EEF1F6;color:#111A33;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums;box-sizing:border-box;min-height:100vh;display:flex}
+[style*="padding: 0 16px; display: flex; flex-direction: column"]>:last-child{border-bottom:0!important}
+#msg{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#111A33;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px 'Hanken Grotesk',system-ui,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:80vw;text-align:center}
+.root{flex-direction:column;max-width:430px;margin:0 auto}@media(min-width:600px){body{background:#DCE1EA}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="msg" role="status"></div>
+<template id="t">
+<div class="root"><header style="padding: 16px 20px 4px; display: flex; align-items: center; gap: 4px; min-height: 48px"><a href="tarjetas.html" aria-label="Volver" style="width: 44px; height: 44px; margin-left: -12px; color: #111A33; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M15 6l-6 6 6 6"></path></svg></a><h1 style="margin: 0; flex: 1; font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">Compra en cuotas</h1></header><main style="padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 24px"><div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0"><label for="f10" style="font-size: 14px; font-weight: 600">Qué compraste</label><input id="f10" type="text" value="Colchón" placeholder="" style="height: 52px; box-sizing: border-box; width: 100%; border: 1px solid #B4BDCE; border-radius: 12px; padding: 0 14px; background: #FFFFFF; color: #111A33; font: inherit; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0"><span style="font-size: 14px; font-weight: 600; ">Tarjeta</span><button aria-label="Tarjeta: Mastercard" style="height: 52px; box-sizing: border-box; width: 100%; border: 1px solid #B4BDCE; border-radius: 12px; padding: 0 14px; background: #FFFFFF; color: #111A33; font: inherit; font-size: 16px; text-align: left; display: flex; align-items: center; gap: 10px"><span style="flex: 1; min-width: 0">Mastercard</span><span style="color: #566079; display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M6 9l6 6 6-6"></path></svg></span></button></div>
+<div style="display: flex; align-items: center; gap: 12px; "><div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0"><label for="f11" style="font-size: 14px; font-weight: 600">Cuotas</label><input id="f11" type="text" value="6" placeholder="" style="height: 52px; box-sizing: border-box; width: 100%; border: 1px solid #B4BDCE; border-radius: 12px; padding: 0 14px; background: #FFFFFF; color: #111A33; font: inherit; font-size: 16px"></div><div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0"><label for="f12" style="font-size: 14px; font-weight: 600">Valor de cada cuota</label><input id="f12" type="text" value="70.000" placeholder="" style="height: 52px; box-sizing: border-box; width: 100%; border: 1px solid #B4BDCE; border-radius: 12px; padding: 0 14px; background: #FFFFFF; color: #111A33; font: inherit; font-size: 16px"></div></div>
+<div style="display: flex; align-items: center; gap: 12px; "><div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0"><label for="f13" style="font-size: 14px; font-weight: 600">Empieza en la cuota</label><input id="f13" type="text" value="1" placeholder="" style="height: 52px; box-sizing: border-box; width: 100%; border: 1px solid #B4BDCE; border-radius: 12px; padding: 0 14px; background: #FFFFFF; color: #111A33; font: inherit; font-size: 16px"></div><div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0"><span style="font-size: 14px; font-weight: 600; ">Primer mes</span><button aria-label="Primer mes: Dic 2026" style="height: 52px; box-sizing: border-box; width: 100%; border: 1px solid #B4BDCE; border-radius: 12px; padding: 0 14px; background: #FFFFFF; color: #111A33; font: inherit; font-size: 16px; text-align: left; display: flex; align-items: center; gap: 10px"><span style="flex: 1; min-width: 0">Dic 2026</span><span style="color: #566079; display: flex"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"></path></svg></span></button></div></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 10px 16px; display: flex; flex-direction: column; "><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0"><span style="font-size: 15px; font-weight: 600; ">Total de la compra</span><span style="font-size: 18px; font-weight: 700; color: #111A33; text-align: right">$ 420.000</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0"><span style="font-size: 15px; font-weight: 400; color: #566079; ">Última cuota</span><span style="font-size: 15px; font-weight: 600; color: #111A33; text-align: right">Mayo 2027</span></div></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 4px 16px; display: flex; flex-direction: column; "><button onClick="{{ tog_comp }}" aria-pressed="{{ is_comp }}" style="min-height: 60px; width: 100%; border: 0; background: transparent; padding: 8px 0; font: inherit; color: #111A33; text-align: left; display: flex; align-items: center; gap: 12px"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600; ">Compartir con Casa</span><span style="font-size: 13px; font-weight: 400; color: #566079; ">Cada cuota se divide cuando la pagás</span></span><span style="width: 50px; height: 30px; border-radius: 15px; box-sizing: border-box; padding: 3px; display: flex; justify-content: {{ tj_comp }}; background: {{ tb_comp }}; flex-shrink: 0"><span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF"></span></span></button></div></main><footer style="margin-top: auto; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 8px"><a href="tarjetas.html" style="min-height: 52px; box-sizing: border-box; padding: 0 20px; border: 0; border-radius: 26px; background: #2643D6; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; ">Guardar 6 cuotas</a></footer></div>
+</template>
+<script>
+class DCLogic { constructor(p) { this.props = p || {}; this.state = this.state || {}; } setState(u) { Object.assign(this.state, typeof u === 'function' ? u(this.state) : u); draw(); } renderVals() { return {}; } }
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = {"comp": true}; }
+renderVals() {
+const s = this.state, v = {}, groups = {}, toggles = ["comp"];
+for (const k in groups) for (const o of groups[k]) {
+const on = s[k] === o, id = k + '_' + o;
+v['is_' + id] = on; v['set_' + id] = () => this.setState({ [k]: o });
+v['bg_' + id] = on ? '#FFFFFF' : 'transparent'; v['fg_' + id] = on ? '#111A33' : '#46506A';
+v['cb_' + id] = on ? '#111A33' : '#FFFFFF'; v['cf_' + id] = on ? '#FFFFFF' : '#111A33';
+}
+for (const k of toggles) {
+v['is_' + k] = s[k]; v['no_' + k] = !s[k]; v['tog_' + k] = () => this.setState({ [k]: !this.state[k] });
+v['tj_' + k] = s[k] ? 'flex-end' : 'flex-start'; v['tb_' + k] = s[k] ? '#2643D6' : '#7A859C';
+}
+
+return v;
+}
+}
+const app = document.getElementById('app'), tpl = document.getElementById('t'), logic = new (typeof Component === 'undefined' ? DCLogic : Component)({});
+const one = /^\{\{\s*(\w+)\s*\}\}$/, all = /\{\{\s*(\w+)\s*\}\}/g;
+function walk(n, v) {
+  if (n.nodeType === 3) { if (n.data.includes('{{')) n.data = n.data.replace(all, (m, k) => v[k] ?? ''); return; }
+  if (n.nodeType !== 1) return;
+  if (n.localName === 'sc-if' || n.dataset.if) {
+    const k = n.localName === 'sc-if' ? n.getAttribute('value').match(one)[1] : n.dataset.if;
+    if (!v[k]) { n.remove(); return; }
+    if (n.localName === 'sc-if') { const kids = [...n.childNodes]; n.replaceWith(...kids); kids.forEach(c => walk(c, v)); return; }
+  }
+  for (const a of [...n.attributes]) {
+    if (!a.value.includes('{{')) continue;
+    const m = a.value.match(one);
+    if (a.name.startsWith('on') && m) { n.removeAttribute(a.name); const ev = a.name === 'onchange' ? 'input' : a.name.slice(2); if (v[m[1]]) n.addEventListener(ev, v[m[1]]); }
+    else n.setAttribute(a.name, a.value.replace(all, (x, k) => v[k] ?? ''));
+  }
+  [...n.childNodes].forEach(c => walk(c, v));
+}
+function draw() {
+  const f = document.activeElement, id = f && f.id, i = id && f.tagName === 'INPUT' ? f.value.length - f.selectionStart : 0;
+  const keep = {}; app.querySelectorAll('input[id]').forEach(x => { keep[x.id] = x.value; });
+  const frag = tpl.content.cloneNode(true), v = logic.renderVals();
+  const bound = [...frag.querySelectorAll('input')].filter(x => (x.getAttribute('value') || '').includes('{{')).map(x => x.id);
+  [...frag.childNodes].forEach(c => walk(c, v));
+  frag.querySelectorAll('input[id]').forEach(x => { if (x.id in keep && !bound.includes(x.id)) x.value = keep[x.id]; });
+  app.replaceChildren(frag);
+  if (id) { const g = document.getElementById(id); if (g) { g.focus(); if (g.type === 'text') g.setSelectionRange(g.value.length - i, g.value.length - i); } }
+}
+draw();
+let tm; document.addEventListener('click', e => {
+  const a = e.target.closest('[data-etapa]'); if (!a) return; e.preventDefault();
+  const m = document.getElementById('msg'); m.textContent = a.dataset.etapa; m.style.opacity = 1; clearTimeout(tm); tm = setTimeout(() => { m.style.opacity = 0; }, 2600);
+});
+</script>
+</body>
+</html>

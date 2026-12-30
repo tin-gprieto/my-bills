@@ -1,0 +1,8 @@
+[submodule "client"]
+	path = client
+	url = ../my-bills-client.git
+	branch = main
+[submodule "api"]
+	path = api
+	url = ../my-bills-api.git
+	branch = main
