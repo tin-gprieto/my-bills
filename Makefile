@@ -15,7 +15,7 @@ START_API = (cd api && cargo build) || exit 1; \
 	trap "kill $$! 2>/dev/null" EXIT INT TERM
 
 .DEFAULT_GOAL := help
-.PHONY: help setup env dev mobile api web db db-stop db-shell db-logs db-reset \
+.PHONY: help setup env web mobile api web db db-stop db-shell db-logs db-reset \
 	status check check-api check-client build update
 
 help: ## Muestra esta ayuda
@@ -34,7 +34,7 @@ env: client/package.json api/Cargo.toml
 client/package.json api/Cargo.toml:
 	git submodule update --init
 
-dev: env db ## Levanta base de datos, API y app web
+web: env db ## Levanta base de datos, API y app web
 	@$(START_API); \
 	cd client && npm run web
 
@@ -46,9 +46,6 @@ mobile: env db ## Levanta base de datos, API y Expo para probar en el teléfono
 
 api: env db ## Levanta solo la base de datos y la API
 	cd api && cargo run
-
-web: env ## Levanta solo la app web
-	cd client && npm run web
 
 db: env ## Levanta PostgreSQL de desarrollo
 	$(COMPOSE) up -d --wait db

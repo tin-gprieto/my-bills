@@ -36,7 +36,7 @@ de los `.env.example`, sin pisar los que ya existan.
 ## Correr
 
 ```bash
-make dev       # base de datos + API + app web en http://localhost:8081
+make web       # base de datos + API + app web en http://localhost:8081
 make mobile    # base de datos + API + Expo: escanear el QR con el teléfono
 ```
 
@@ -49,9 +49,9 @@ app y la API; la base sigue corriendo hasta `make db-stop`.
 |---|---|
 | `make help` | Lista los comandos |
 | `make setup` | Prepara el entorno después de clonar |
-| `make dev` | Base de datos, API y web |
+| `make web` | Base de datos, API y web |
 | `make mobile` | Base de datos, API y Expo para el teléfono |
-| `make api` / `make web` | Solo una de las partes, para usar dos terminales |
+| `make api` | Solo la base de datos y la API |
 | `make db` / `make db-stop` | Levanta o detiene PostgreSQL |
 | `make db-shell` / `make db-logs` | Consola `psql` y logs |
 | `make db-reset` | Borra los datos de desarrollo (pide confirmación) |
