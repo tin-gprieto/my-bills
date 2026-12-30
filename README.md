@@ -17,7 +17,10 @@ guarda la documentación compartida y tiene las herramientas para levantar el en
 - Node 22 o superior, con npm
 - Rust estable (`rustup`), 1.85 o superior
 - Docker con Compose
-- Para probar en el teléfono: la app Expo Go, en la misma red que la computadora
+- Para `make mobile`: Android SDK con `ANDROID_HOME` definido, y un emulador o un
+  teléfono con depuración USB
+- Para probar en otro teléfono: la app Expo Go y el QR que muestra `make mobile`,
+  en la misma red que la computadora
 
 ## Clonar
 
@@ -37,7 +40,7 @@ de los `.env.example`, sin pisar los que ya existan.
 
 ```bash
 make web       # base de datos + API + app web en http://localhost:8081
-make mobile    # base de datos + API + Expo: escanear el QR con el teléfono
+make mobile    # base de datos + API + app en Android (emulador o teléfono por USB)
 ```
 
 La app muestra el estado de la app, la API y la base de datos. `Ctrl+C` detiene la
@@ -50,7 +53,7 @@ app y la API; la base sigue corriendo hasta `make db-stop`.
 | `make help` | Lista los comandos |
 | `make setup` | Prepara el entorno después de clonar |
 | `make web` | Base de datos, API y web |
-| `make mobile` | Base de datos, API y Expo para el teléfono |
+| `make mobile` | Base de datos, API y la app en Android |
 | `make api` | Solo la base de datos y la API |
 | `make db` / `make db-stop` | Levanta o detiene PostgreSQL |
 | `make db-shell` / `make db-logs` | Consola `psql` y logs |

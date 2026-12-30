@@ -17,7 +17,7 @@ Run from the root; `make help` lists all of them.
 ```bash
 make setup     # after cloning: submodules, dependencies, .env files
 make web       # database + API (8088) + web (8081)
-make mobile    # same, with Expo for a phone; override with LAN_IP=...
+make mobile    # same, but opens the app on Android (emulator or USB device); override with LAN_IP=...
 make check     # both projects: fmt, clippy, cargo test, tsc, expo lint
 make db-shell  # psql against the dev database (port 5440)
 ```
