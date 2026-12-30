@@ -42,7 +42,7 @@ mobile: env db ## Levanta base de datos, API y la app en Android
 	@test -n "$(LAN_IP)" || { echo "No se pudo detectar la IP: make mobile LAN_IP=..."; exit 1; }
 	@echo "API para el teléfono: http://$(LAN_IP):$(API_PORT)"
 	@$(START_API); \
-	cd client && EXPO_PUBLIC_API_URL=http://$(LAN_IP):$(API_PORT) npm run android -- --clear
+	cd client && EXPO_PUBLIC_API_URL=http://$(LAN_IP):$(API_PORT) npm run android
 
 api: env db ## Levanta solo la base de datos y la API
 	cd api && cargo run

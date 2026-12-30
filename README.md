@@ -17,10 +17,8 @@ guarda la documentación compartida y tiene las herramientas para levantar el en
 - Node 22 o superior, con npm
 - Rust estable (`rustup`), 1.85 o superior
 - Docker con Compose
-- Para `make mobile`: Android SDK con `ANDROID_HOME` definido, y un emulador o un
-  teléfono con depuración USB
-- Para probar en otro teléfono: la app Expo Go y el QR que muestra `make mobile`,
-  en la misma red que la computadora
+- Para `make mobile`: Android SDK con `ANDROID_HOME` definido, JDK 17, y un emulador
+  o un teléfono con depuración USB
 
 ## Clonar
 
@@ -42,6 +40,9 @@ de los `.env.example`, sin pisar los que ya existan.
 make web       # base de datos + API + app web en http://localhost:8081
 make mobile    # base de datos + API + app en Android (emulador o teléfono por USB)
 ```
+
+`make mobile` compila e instala MyBills (`com.mybills.app`) en el dispositivo. La
+primera vez tarda varios minutos.
 
 La app muestra el estado de la app, la API y la base de datos. `Ctrl+C` detiene la
 app y la API; la base sigue corriendo hasta `make db-stop`.
